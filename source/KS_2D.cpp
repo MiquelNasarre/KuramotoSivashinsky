@@ -435,6 +435,8 @@ private:
 	KS_App_Desc& desc;
 	Fourier2D& fourier;
 
+	bool& schedule_screenshot;
+
 	Color color_storage = {};		// Stores the previous color before editing.
 	Color* color = nullptr;			// Pointer to the currently editing color.
 
@@ -447,7 +449,7 @@ private:
 	float new_Ly = 0.0f;
 
 public:
-	KS_GUI(Window& w, KS_App_Desc& desc, Fourier2D& fourier) : iGManager(w), desc{ desc }, fourier{ fourier }, last_save{ fourier }, stored{ fourier } {}
+	KS_GUI(Window& w, KS_App_Desc& desc, Fourier2D& fourier, bool& screenshot) : iGManager(w, false), desc{ desc }, fourier{ fourier }, last_save{ fourier }, stored{ fourier }, schedule_screenshot{ screenshot } {}
 
 	void render() override
 	{
@@ -497,6 +499,9 @@ public:
 					if (ImGui::MenuItem("Save", nullptr, nullptr, false))
 					{
 					}
+					if (ImGui::MenuItem("Capture"))
+						schedule_screenshot = true;
+
 					ImGui::EndMenu();
 				}
 				if (ImGui::BeginMenu("Coloring"))
@@ -724,7 +729,7 @@ void KS_App::run()
 
 	Window window(&win_desc);
 	window.enableTransparency();
-	KS_GUI gui(window, ks_desc, fourier);
+	KS_GUI gui(window, ks_desc, fourier, screenshot);
 
 	SURFACE_DESC desc = {};
 	desc.enable_updates = true;
@@ -745,6 +750,7 @@ void KS_App::run()
 	Surface opaque_ks_surface(&desc);
 
 	event_data data = { &window };
+	Image screen_image = {};
 
 	while (Window::processEvents() != window.getID())
 	{
@@ -785,6 +791,18 @@ void KS_App::run()
 		surf.updateShape();
 		surf.Draw();
 
+		if (screenshot)
+		{
+			window.scheduleFrameCapture(&screen_image, false);
+			screenshot = false;
+		}
+
 		window.pushFrame();
+
+		if (screen_image.width() != 0)
+		{
+			screen_image.save("capture.bmp");
+			screen_image.reset(0, 0);
+		}
 	}
 }

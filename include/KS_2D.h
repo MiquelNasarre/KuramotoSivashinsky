@@ -70,6 +70,8 @@ private:
 	KS_App_Desc ks_desc = {};
 	Fourier2D fourier;
 
+	bool screenshot = false;
+
 public:
 	KS_App(KS_App_Desc desc = {});
 
