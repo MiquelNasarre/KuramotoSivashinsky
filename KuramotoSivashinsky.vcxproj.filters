@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Sources">
+      <UniqueIdentifier>{bb6e6ef0-e41a-4878-a933-af7de087a160}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Private">
+      <UniqueIdentifier>{094e515b-c5cd-40d4-8369-e53de6acac49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Public">
+      <UniqueIdentifier>{e6777dec-1480-41a5-93c2-696eb1ec3b24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Public\chaotic">
+      <UniqueIdentifier>{2468c045-7568-40fd-9fba-537a4e248f52}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\KS_2D.cpp">
+      <Filter>Sources\Private</Filter>
+    </ClCompile>
+    <ClCompile Include="source\main.cpp">
+      <Filter>Sources\Private</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\complex.h">
+      <Filter>Sources\Public</Filter>
+    </ClInclude>
+    <ClInclude Include="include\KS_2D.h">
+      <Filter>Sources\Public</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cuda_backend.h">
+      <Filter>Sources\Public</Filter>
+    </ClInclude>
+    <ClInclude Include="chaotic\include\chaotic.h">
+      <Filter>Sources\Public\chaotic</Filter>
+    </ClInclude>
+    <ClInclude Include="chaotic\include\imgui.h">
+      <Filter>Sources\Public\chaotic</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CudaCompile Include="source\cuda_backend.cu">
+      <Filter>Sources\Private</Filter>
+    </CudaCompile>
+  </ItemGroup>
+</Project>
